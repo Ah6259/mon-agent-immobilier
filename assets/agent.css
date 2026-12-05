@@ -233,3 +233,8 @@ body.compacte .rangee .carte { flex: none; }
 .infos details p { margin: 0 0 14px; }
 @media (max-width: 560px) { .reperes-tableau { font-size: 13px; } .reperes-tableau th, .reperes-tableau td { padding: 9px 6px; } .reperes-tableau thead th { font-size: 12px; } }
 html[lang="ar"] .fr-seul, body.a-cherche .reperes, body.a-cherche .infos { display: none; }
+/* DESIGN.1 (§ 77, 05/12/2026, grille UI UX Pro Max, comme voiture.clicvia.com) : « Aller à la recherche » caché AU-DESSUS de la page jusqu'au clavier
+   (il était posé sur le logo) ; liens du tableau des gouvernorats : 32 px à toucher (marge négative : le tableau ne bouge pas). */
+.sauter { clip-path: none; min-height: 44px; transform: translateY(calc(-100% - 16px)); transition: transform .15s; }
+.sauter:focus { transform: none; }
+.reperes-tableau a { display: inline-block; padding: 8px 0; margin: -8px 0; }

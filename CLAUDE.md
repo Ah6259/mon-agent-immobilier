@@ -11,3 +11,5 @@ Dépôt d'Ahmed (`Ah6259`). Toute la mémoire et les règles sont dans le dépô
   puis `python3 "debut de session.py"` dans `../projets-ahmed` et en résumer le résultat à Ahmed.
 - « Dernier workflow / dernière mise à jour » = regarder `git log` de projets-ahmed ET de ce dépôt (toutes branches), jamais un seul.
 
+
+- **05/12/2026 — DESIGN.1 (§ 77, une amélioration = tous les sites ; modèle voiture.clicvia.com)** : lien « Aller à la recherche » (`.sauter`) caché AU-DESSUS de la page jusqu'au clavier (il était posé sur le logo) ; liens du tableau des gouvernorats (`.reperes-tableau a`) à 32 px à toucher (marge négative, tableau inchangé). Fin d'assets/agent.css (`?v=8`), modifié dans mai-moteur ET mon-agent-immobilier ; 2 tests « DESIGN.1 » de tools/test_site.mjs (mai-moteur, vérifiés par sabotage). Contrôle `audit_accueils.mjs` : 0 défaut.
