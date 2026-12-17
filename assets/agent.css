@@ -273,3 +273,4 @@ body.a-cherche .partager { border-color: var(--trait-fort); background: var(--su
 .video-page h1 { margin: 0; font-size: 26px; }
 .video-lecteur { width: 100%; height: auto; max-height: 78vh; border-radius: var(--ds-r-lg); background: #000; }
 .btn-video-site { display: inline-flex; align-items: center; min-height: 44px; padding: 0 22px; border-radius: var(--ds-r-rond); background: var(--p); color: var(--blanc); font-weight: 700; text-decoration: none; }
+.video-texte { margin: 0; max-width: 420px; line-height: 1.55; color: var(--texte); }
