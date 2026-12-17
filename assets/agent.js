@@ -22,9 +22,17 @@
     document.head.appendChild(s);
   }
   var $ = function (id) { return document.getElementById(id); };
-  var LANG = "fr";
-  try { LANG = localStorage.getItem("mai-langue") === "ar" ? "ar" : "fr"; } catch (e) { /* stockage refusé */ }
-  if (/[?&]lang=ar/.test(location.search)) LANG = "ar";
+  // 17/12/2026 (règles communes § 73, une adresse par langue) : la langue est celle de LA PAGE (/ = français, /ar/ = arabe, fabriquée par
+  // robot/construire.py) ; le bouton « ع » / « FR » est un vrai lien. Ancienne adresse « ?lang=ar » : envoyée vers /ar/ (même recherche).
+  var LANG = document.documentElement.lang === "ar" ? "ar" : "fr";
+  if (LANG === "fr" && /[?&]lang=ar/.test(location.search)) {
+    var ancienne = location.search.replace(/[?&]lang=ar/, "").replace(/^&/, "?");
+    try { location.replace("ar/" + ancienne); } catch (e) { /* fichier local */ }
+  }
+  // dossier du site (« » pour /, « ../ » pour /ar/) : lu sur l'adresse des données posée par le robot
+  var BASE = (document.body && document.body.getAttribute("data-donnees") || "").replace(/donnees\/index\.js.*$/, "");
+  // clic compté (§ 90 : bouton/… = navigation, jamais une visite ; aucun cookie ; la page n'attend jamais le compteur)
+  function compter(chemin) { try { if (window.goatcounter && window.goatcounter.count) window.goatcounter.count({path: chemin, title: chemin, event: true}); } catch (e) { /* compteur absent */ } }
   function T(fr, ar) { return LANG === "ar" ? ar : fr; }
   function E(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return {"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"}[c]; }); }
   function nb(v) { return Math.round(v).toLocaleString("fr-FR").replace(/ | /g, " "); }
@@ -144,7 +152,7 @@
   function paquet(i) { var h = 0; for (var k = 0; k < i.length; k++) h = (h * 31 + i.charCodeAt(k)) % 1000003; return h % 256; }
   function details(i) {
     var k = paquet(i);
-    if (!paquets[k]) paquets[k] = fetch("donnees/d/" + k + ".json?v=" + (D.v || "")).then(function (r) { return r.json(); }).catch(function () { return {}; });
+    if (!paquets[k]) paquets[k] = fetch(BASE + "donnees/d/" + k + ".json?v=" + (D.v || "")).then(function (r) { return r.json(); }).catch(function () { return {}; });
     return paquets[k].then(function (p) { return p[i] || null; });
   }
 
@@ -256,7 +264,7 @@
     etat.res = q.vide ? {liste: [], assoupli: null} : chercher(q);
     etat.cs = criteres(q);
     afficher();
-    var url = location.pathname + (cherche ? "?q=" + encodeURIComponent(texte.trim()) + (LANG === "ar" ? "&lang=ar" : "") : (LANG === "ar" ? "?lang=ar" : ""));
+    var url = location.pathname + (cherche ? "?q=" + encodeURIComponent(texte.trim()) : "");
     try { history.replaceState(null, "", url); } catch (e) { /* fichier local */ }
   }
   // ---------------------------------------------------------------- résumé de l'agent (E3)
@@ -392,8 +400,6 @@
     [].forEach.call(document.querySelectorAll("[data-fr]"), function (el) { el.textContent = LANG === "ar" ? el.getAttribute("data-ar") : el.getAttribute("data-fr"); });
     // liens du pied (Confidentialité, Conditions d'utilisation : pages communes, 17/11/2026) : adresse dans la langue de la page
     [].forEach.call(document.querySelectorAll("[data-href-ar]"), function (el) { el.setAttribute("href", LANG === "ar" ? el.getAttribute("data-href-ar") : el.getAttribute("data-href-fr")); });
-    $("langue").textContent = LANG === "ar" ? "FR" : "ع";
-    $("langue").setAttribute("aria-label", LANG === "ar" ? "Français" : "العربية");
     var nA = D && D.n ? D.n : +document.body.getAttribute("data-n");
     $("nb-annonces").textContent = nA ? nb(nA) : "—";
   }
@@ -445,11 +451,13 @@
     $("tri-choix").addEventListener("change", function () { etat.ordre = this.value; afficher(); });
     $("vue-compacte").addEventListener("click", function () { compacte = !compacte; try { localStorage.setItem("mai-compacte", compacte ? "1" : "0"); } catch (e) { /* stockage refusé */ } majVue(); });
     $("effacer").addEventListener("click", function () { q.value = ""; donnees(function () { lancer(""); }); q.focus(); });
+    // lien de langue (17/12/2026) : l'autre page garde la recherche en cours
     $("langue").addEventListener("click", function () {
-      LANG = LANG === "ar" ? "fr" : "ar";
-      try { localStorage.setItem("mai-langue", LANG); } catch (e) { /* stockage refusé */ }
-      nomsPer(); textes(); if (D) lancer(q.value, true);
+      var h = this.getAttribute("href").split("?")[0], t = q.value.trim();
+      this.setAttribute("href", h + (t ? "?q=" + encodeURIComponent(t) : ""));
+      compter("langue/monagent-" + (LANG === "ar" ? "fr" : "ar"));
     });
+    // bouton rond « Partager » : assets/partage.js (commun aux pages du site, 17/12/2026)
     // micro (dictée vocale) RETIRÉ le 03/11/2026 à la demande d'Ahmed : il ne fonctionnait pas bien
     var m = /[?&]q=([^&]*)/.exec(location.search);
     if (m) { try { q.value = decodeURIComponent(m[1].replace(/\+/g, " ")); } catch (e) { q.value = ""; } donnees(function () { lancer(q.value); restaurer(); }); }
