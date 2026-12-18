@@ -35,7 +35,7 @@
   function compter(chemin) { try { if (window.goatcounter && window.goatcounter.count) window.goatcounter.count({path: chemin, title: chemin, event: true}); } catch (e) { /* compteur absent */ } }
   function T(fr, ar) { return LANG === "ar" ? ar : fr; }
   function E(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return {"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"}[c]; }); }
-  function nb(v) { return Math.round(v).toLocaleString("fr-FR").replace(/ | /g, " "); }
+  function nb(v) { return Math.round(v).toLocaleString("fr-FR").replace(/\u202f|\u00a0| /g, "\u202f"); }   // espace fine insécable : « 54 737 » reste dans l'ordre en arabe (une espace simple l'inversait en « 737 54 »)
 
   var TYPES = ["appartement", "maison", "terrain", "bureau", "commerce", "industriel", "terrainind", "agricole", "autre"];
   var NOM_TYPE = {appartement: ["Appartement", "شقة"], maison: ["Maison", "منزل"], terrain: ["Terrain", "أرض"], bureau: ["Bureau", "مكتب"],
