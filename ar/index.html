@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta http-equiv="content-language" content="ar">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://gc.zgo.at; style-src 'self'; font-src 'self'; img-src 'self' https: data:; connect-src 'self' https://prix-eaux-tunisie.goatcounter.com; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://gc.zgo.at; style-src 'self'; font-src 'self'; img-src 'self' https: data:; connect-src 'self' https://prix-eaux-tunisie.goatcounter.com https://api-email.clicvia.com https://formspree.io; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>شقة أو منزل للكراء أو للبيع في تونس | وكيلي العقاري</title>
 <meta name="description" content="كل إعلانات العقارات في تونس: شقق ومنازل وفيلات وأراضٍ للكراء أو للبيع. صف ما تبحث عنه بجملة واحدة. مجاني.">
@@ -24,6 +24,7 @@
 <link rel="preload" href="../assets/clicvia-ds/fonts/noto-kufi-arabic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../assets/clicvia-ds/clicvia-ds.css?v=12">
 <link rel="stylesheet" href="../assets/agent.css?v=12">
+<link rel="stylesheet" href="../assets/avis.css?v=1">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "name": "Mon agent immobilier", "alternateName": "وكيلي العقاري", "url": "https://monagent.clicvia.com/", "inLanguage": ["fr", "ar"], "description": "Recherche d'annonces immobilières en Tunisie en une phrase, en français, en arabe ou en tunisien : appartements, maisons, terrains, à louer ou à vendre, dans les 24 gouvernorats.", "potentialAction": {"@type": "SearchAction", "target": {"@type": "EntryPoint", "urlTemplate": "https://monagent.clicvia.com/?q={search_term_string}"}, "query-input": "required name=search_term_string"}}</script>
 </head>
 <body data-donnees="../donnees/index.js?v=111d7472cc" data-n="55953" data-maj="2026-12-19">
@@ -83,6 +84,16 @@
   </div>
   <div id="resultats" class="quartiers"></div>
   <button type="button" id="plus" class="plus" hidden></button>
+<!-- § 86.5 (20/12/2026, règle générale d'Ahmed) : « Votre avis » -> monagent@clicvia.com (assets/avis.js) -->
+<section class="avis" id="avis"><details><summary data-fr="Votre avis" data-ar="رأيك">رأيك</summary>
+<form class="avis-form" id="form-avis" novalidate>
+<p data-fr="Une idée, une erreur, une recherche mal comprise ? Écrivez-nous." data-ar="فكرة، خطأ، بحث لم يُفهم جيدًا؟ اكتب لنا.">فكرة، خطأ، بحث لم يُفهم جيدًا؟ اكتب لنا.</p>
+<label><span data-fr="Votre e-mail (pour vous répondre)" data-ar="بريدك الإلكتروني (لنرد عليك)">بريدك الإلكتروني (لنرد عليك)</span><input name="email" type="email" autocomplete="email" required maxlength="120"></label>
+<label><span data-fr="Votre message" data-ar="رسالتك">رسالتك</span><textarea name="message" rows="4" required maxlength="4000"></textarea></label>
+<input type="text" name="_gotcha" class="piege" tabindex="-1" autocomplete="off" aria-hidden="true">
+<p class="avis-etat" role="status" hidden></p>
+<button type="submit" data-fr="Envoyer" data-ar="أرسل">أرسل</button>
+</form></details></section>
 </main>
 
 <footer class="pied">
@@ -93,6 +104,7 @@
 
 <script src="../assets/comprendre.js?v=1" defer></script>
 <script src="../assets/partage.js?v=1" defer></script>
+<script src="../assets/avis.js?v=1" defer></script>
 <script src="../assets/agent.js?v=9" defer></script>
 <!-- statistiques de visite sans cookies (GoatCounter) -->
 <script src="../assets/stats.js?v=1"></script>

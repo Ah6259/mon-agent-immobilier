@@ -1,0 +1,10 @@
+/* § 86.5 « Votre avis » (20/12/2026) */
+.avis{max-width:760px;margin:20px auto 0;padding:0 16px}
+.avis details{border:1px solid rgba(127,127,127,.35);border-radius:14px;padding:0 16px}
+.avis summary{cursor:pointer;font-weight:800;padding:12px 0;min-height:44px;box-sizing:border-box}
+.avis-form{display:grid;gap:10px;padding-bottom:14px}.avis-form p{margin:0}
+.avis-form label{display:grid;gap:4px;font-weight:700;font-size:14px}
+.avis-form input,.avis-form textarea{font:inherit;font-size:16px;padding:10px 12px;border:1px solid rgba(127,127,127,.5);border-radius:10px;background:transparent;color:inherit}
+.avis-form .piege{position:absolute;left:-9999px;width:1px;height:1px}
+.avis-form button{justify-self:start;min-height:44px;padding:10px 22px;border:0;border-radius:12px;background:var(--p,#1E5AA8);color:var(--sur-p,#fff);font:inherit;font-weight:800;cursor:pointer}
+.avis-form button:disabled{opacity:.6}.avis-etat{font-weight:700}
