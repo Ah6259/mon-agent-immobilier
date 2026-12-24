@@ -9,9 +9,9 @@
 
 ## Chiffres du jour (calculés sur les annonces, refaits automatiquement)
 <!-- chiffres:debut -->
-- Annonces en ligne le 23/12/2026 : 54 034, dans les 24 gouvernorats.
+- Annonces en ligne le 23/12/2026 : 53 875, dans les 24 gouvernorats.
 - Prix du milieu d'un appartement S+2 (loyer au mois / prix de vente), gouvernorats qui ont le plus d'annonces :
-  - Tunis : loyer 1 800 DT ; prix 363 000 DT
+  - Tunis : loyer 1 800 DT ; prix 365 000 DT
   - Nabeul : loyer 1 300 DT ; prix 350 000 DT
   - Ariana : loyer 1 300 DT ; prix 368 000 DT
   - Sousse : loyer 1 150 DT ; prix 330 000 DT
